@@ -1,0 +1,18 @@
+version: 1
+id: paper
+label: Paper Studio
+prompt: >-
+  Create a quiet editorial presentation: white canvas, ink-like text, warm
+  accent color, generous spacing, clear section rhythm, and simple structured
+  diagrams that feel suitable for business storytelling.
+tokens:
+  background: "#fbfaf7"
+  foreground: "#17202a"
+  muted: "#667085"
+  body: "#344054"
+  accent: "#1b8a8f"
+  hot: "#c2410c"
+  panel: "#ffffff"
+  panelBorder: "#d9e2e7"
+  chipBg: "#e8f5f6"
+  chipText: "#0f6f78"

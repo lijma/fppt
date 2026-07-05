@@ -1,0 +1,18 @@
+version: 1
+id: cyberpunk
+label: Cyberpunk Neon
+prompt: >-
+  Create a high-contrast cyberpunk presentation: dark stage, neon cyan and
+  magenta accents, sharp information hierarchy, cinematic code/demo moments,
+  and dense but readable technical content.
+tokens:
+  background: "radial-gradient(circle at 80% 10%,rgba(0,229,255,.22),transparent 28%),linear-gradient(135deg,#0c0c14,#17111d 60%,#071b21)"
+  foreground: "#f7f7fb"
+  muted: "rgba(255,255,255,.66)"
+  body: "rgba(255,255,255,.80)"
+  accent: "#00e5ff"
+  hot: "#ff2bd6"
+  panel: "rgba(255,255,255,.06)"
+  panelBorder: "rgba(255,255,255,.16)"
+  chipBg: "rgba(0,229,255,.08)"
+  chipText: "#dffaff"
