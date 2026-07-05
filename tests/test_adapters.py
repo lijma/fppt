@@ -4,6 +4,7 @@ from fppt.adapters import (
     ADAPTERS,
     SUPPORTED_AGENTS,
     ClaudeAdapter,
+    CodexAdapter,
     CursorAdapter,
     OpenClawAdapter,
     OpenCodeAdapter,
@@ -89,6 +90,38 @@ def test_agents_md_adapters(tmp_path):
 
     agents.write_text("# Existing\n<!-- fppt:skills -->\nold", encoding="utf-8")
     OpenCodeAdapter().install(tmp_path)
+    content = agents.read_text(encoding="utf-8")
+    assert "\nold\n" not in content
+    assert "fppt-deck" in content
+
+
+def test_codex_adapter(tmp_path):
+    created = CodexAdapter().install(tmp_path)
+    assert (tmp_path / ".codex" / "skills" / "fppt-deck" / "SKILL.md").exists()
+    assert (tmp_path / "AGENTS.md") in created
+    agents = tmp_path / "AGENTS.md"
+    content = agents.read_text(encoding="utf-8")
+    assert "fppt:skills" in content
+    assert "fppt-deck" in content
+    assert ".codex/skills/fppt-deck/SKILL.md" in content
+
+
+def test_codex_adapter_idempotent(tmp_path):
+    adapter = CodexAdapter()
+    adapter.install(tmp_path)
+    adapter.install(tmp_path)
+    content = (tmp_path / "AGENTS.md").read_text(encoding="utf-8")
+    assert content.count("fppt:skills") == 2
+
+
+def test_codex_adapter_preserves_existing_content(tmp_path):
+    agents = tmp_path / "AGENTS.md"
+    agents.write_text("# Existing\n", encoding="utf-8")
+    CodexAdapter().install(tmp_path)
+    assert "# Existing" in agents.read_text(encoding="utf-8")
+
+    agents.write_text("# Existing\n<!-- fppt:skills -->\nold", encoding="utf-8")
+    CodexAdapter().install(tmp_path)
     content = agents.read_text(encoding="utf-8")
     assert "\nold\n" not in content
     assert "fppt-deck" in content

@@ -5,7 +5,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/fppt?style=for-the-badge)](https://pypi.org/project/fppt/)
 [![Python](https://img.shields.io/pypi/pyversions/fppt?style=for-the-badge)](https://pypi.org/project/fppt/)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue?style=for-the-badge)](LICENSE)
-[![Agents](https://img.shields.io/badge/agents-7%20supported-green?style=for-the-badge)](#supported-agents)
+[![Agents](https://img.shields.io/badge/agents-8%20supported-green?style=for-the-badge)](#supported-agents)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen?style=for-the-badge)](#)
 
 ---
@@ -197,6 +197,7 @@ To keep the AI honest and the output presentable, fppt enforces a structured wor
 | Qwen Code | `fppt enable qwen-code` |
 | OpenCode | `fppt enable opencode` |
 | OpenClaw | `fppt enable openclaw` |
+| OpenAI Codex | `fppt enable codex` |
 
 ---
 
@@ -316,4 +317,4 @@ PYTHONPATH=src pytest --cov=fppt --cov-report=term-missing --cov-fail-under=100
 
 ## License
 
-This project is licensed under the [Apache License 2.0](LICENSE).
+This project is licensed under the [MIT](LICENSE).

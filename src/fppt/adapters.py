@@ -302,6 +302,12 @@ class OpenClawAdapter(_AgentsMdAdapter):
     _skills_subdir = "openclaw"
 
 
+class CodexAdapter(_AgentsMdAdapter):
+    """OpenAI Codex CLI — AGENTS.md + .codex/skills/."""
+    name = "codex"
+    _skills_subdir = "codex"
+
+
 # ---------------------------------------------------------------------------
 # Registry
 # ---------------------------------------------------------------------------
@@ -314,6 +320,7 @@ ADAPTERS: dict[str, type[AgentAdapter]] = {
     "qwen-code": QwenCodeAdapter,
     "opencode": OpenCodeAdapter,
     "openclaw": OpenClawAdapter,
+    "codex": CodexAdapter,
 }
 
 SUPPORTED_AGENTS = list(ADAPTERS.keys())

@@ -54,6 +54,7 @@ Core commands:
 - `fppt --help`
 - `fppt init`
 - `fppt enable opencode`
+- `fppt enable codex`
 - `fppt project list --json-output`
 - `fppt project create <name>`
 - `fppt preference list`
