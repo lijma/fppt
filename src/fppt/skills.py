@@ -36,7 +36,10 @@ Before doing fppt work:
    The page must follow the FPPT shell contract: read `location.hash` on load,
    listen for `hashchange`, show the matching slide for `#/N`, support
    previous/next keyboard navigation, and keep its slide order/count aligned
-   with the manifest outline.
+   with the manifest outline. For PDF export support, expose a
+   `window.fpptExportPdf()` function (or a print stylesheet that lays out every
+   slide one-per-page) so the shell's "Export PDF" button can export each page.
+   Do not print the theme/style name on end-user slide content.
 11. Run a mandatory authored UI smoke loop before packaging: inspect the source
    for injected-data placeholders/usage, `location.hash`, `hashchange`, keyboard
    navigation, and slide count/order; if browser tooling is available, open a
