@@ -217,6 +217,9 @@ def test_build_and_check(tmp_path):
     assert "requestFullscreen" in shell
     assert "fullscreenchange" in shell
     assert "data-i18n=\"present\"" in shell
+    assert 'id="exportPdfButton"' in shell
+    assert 'data-i18n="exportPdf"' in shell
+    assert "fpptExportPdf" in shell
     assert "thumb-index" in shell
     assert 'class="deck-stage"' not in shell
     assert 'data-fppt-artifact="presentation"' in presentation
@@ -224,6 +227,9 @@ def test_build_and_check(tmp_path):
     assert 'class="presentation-app"' not in presentation
     assert "window.__FPPT_THEME__" in presentation
     assert "fitSlide" in presentation
+    assert "window.fpptExportPdf" in presentation
+    assert "@media print" in presentation
+    assert "fppt-print" in presentation
     assert '"id": "intro"' in presentation
     assert '<section class="slide" data-slide="intro"' in presentation
     errors, warnings = deck_check(tmp_path, "demo")
@@ -397,6 +403,8 @@ def test_static_slide_html_materializes_all_variants():
     assert defensive_html == ""
     html = _render_static_slides_html(deck, {"id": "paper", "label": "Paper"})
     assert "step-card" in html
+    assert "Paper" not in html
+    assert "<span>FPPT</span>" in html
     assert "<h3>A</h3><p>Body</p>" in html
     assert "fppt deck build" in html
     assert "<span>Run</span>" in html
@@ -427,6 +435,8 @@ def test_builds_mece_runtime_deck(tmp_path):
     assert "chart-box" in html
     assert 'data-chart="' in html
     assert 'if(!stage.querySelector(".slide"))' in html
+    assert "<span>FPPT</span>" in html
+    assert "window.fpptExportPdf" in html
     assert "themeSelect" not in html
     assert manifest["themes"][1]["label"] == "Paper Studio"
     errors, warnings = deck_check(tmp_path, "skill")
